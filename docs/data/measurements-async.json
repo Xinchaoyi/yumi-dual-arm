@@ -1,0 +1,544 @@
+{
+  "run": "已有虚拟机记录",
+  "method": "async",
+  "groups": [
+    {
+      "id": "sampling",
+      "title": "采样与模型设定",
+      "rows": [
+        {
+          "parameter": "全组记录样本总数",
+          "value": "273",
+          "unit": "条",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "名义模型采样周期",
+          "value": "20",
+          "unit": "ms",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "参考位移",
+          "value": "8",
+          "unit": "mm",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "对称指令限幅的绝对值",
+          "value": "32",
+          "unit": "mm",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "模型负载质量",
+          "value": "0.2",
+          "unit": "kg",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "伺服模型频率",
+          "value": "6",
+          "unit": "Hz",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "左侧模型弹簧系数",
+          "value": "420",
+          "unit": "N/m",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "右侧模型弹簧系数",
+          "value": "420",
+          "unit": "N/m",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "左侧模型阻尼系数",
+          "value": "2",
+          "unit": "N·s/m",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "右侧模型阻尼系数",
+          "value": "2",
+          "unit": "N·s/m",
+          "source": "model.json",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "样本数",
+          "value": "91",
+          "unit": "条",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "窗口起始模型时间",
+          "value": "0",
+          "unit": "s",
+          "source": "Windows 主机矩阵复算",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "窗口结束模型时间",
+          "value": "1.8",
+          "unit": "s",
+          "source": "Windows 主机矩阵复算",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "左路注入延迟步数",
+          "value": "2",
+          "unit": "步",
+          "source": "Windows 主机矩阵复算",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "左路注入延迟换算",
+          "value": "40",
+          "unit": "ms",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "延迟步数乘以模型周期。"
+        },
+        {
+          "parameter": "右路注入延迟步数",
+          "value": "6",
+          "unit": "步",
+          "source": "Windows 主机矩阵复算",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "右路注入延迟换算",
+          "value": "120",
+          "unit": "ms",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "延迟步数乘以模型周期。"
+        }
+      ]
+    },
+    {
+      "id": "commands",
+      "title": "指令与交付输入",
+      "rows": [
+        {
+          "parameter": "左臂发出指令绝对峰值",
+          "value": "8.060525",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "左臂实际交付输入绝对峰值",
+          "value": "8.060525",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "左臂发出与交付最大绝对差",
+          "value": "7.822025",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": "同采样点比较发出指令与经过队列交付的输入。"
+        },
+        {
+          "parameter": "左臂指令到达限幅次数",
+          "value": "0",
+          "unit": "次",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "记录的是限幅后值。触及边界无法区分原指令恰好等于限值和发生裁剪。"
+        },
+        {
+          "parameter": "右臂发出指令绝对峰值",
+          "value": "21.81646",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "右臂实际交付输入绝对峰值",
+          "value": "21.81646",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "右臂发出与交付最大绝对差",
+          "value": "21.81646",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": "同采样点比较发出指令与经过队列交付的输入。"
+        },
+        {
+          "parameter": "右臂指令到达限幅次数",
+          "value": "0",
+          "unit": "次",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "记录的是限幅后值。触及边界无法区分原指令恰好等于限值和发生裁剪。"
+        },
+        {
+          "parameter": "左右发出指令最大绝对差",
+          "value": "18.69822",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "左右交付输入最大绝对差",
+          "value": "14.41943",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "tracking",
+      "title": "负载位移与跟踪误差",
+      "rows": [
+        {
+          "parameter": "全段负载位置最大值",
+          "value": "8.872823",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "全段位移 RMSE",
+          "value": "2.050921",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "比较窗口包含首末两帧。"
+        },
+        {
+          "parameter": "全段平均绝对误差",
+          "value": "0.6379934",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "全段峰值绝对误差",
+          "value": "8",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "末帧带符号误差",
+          "value": "-1.06859e-11",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "末帧负载位置减参考目标。"
+        },
+        {
+          "parameter": "沿目标方向的最大超调",
+          "value": "0.8728231",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "以首帧到目标确定阶跃方向。"
+        },
+        {
+          "parameter": "超调百分比",
+          "value": "10.91029",
+          "unit": "%",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "最大超调除以阶跃幅值。"
+        },
+        {
+          "parameter": "2% 调节带半宽",
+          "value": "0.16",
+          "unit": "mm",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "2% 乘以首帧到目标的位移幅值。"
+        },
+        {
+          "parameter": "2% 调节时间",
+          "value": "0.3",
+          "unit": "s",
+          "source": "Windows 主机矩阵复算 + model.json",
+          "status": "计算",
+          "note": "检查 0–1.8 s。从首帧起计，判断进入带内后直到末帧均保持。"
+        }
+      ]
+    },
+    {
+      "id": "force",
+      "title": "模型内力",
+      "rows": [
+        {
+          "parameter": "模型内力绝对峰值",
+          "value": "1.255788",
+          "unit": "N",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": "取模型输出绝对值的最大值。"
+        },
+        {
+          "parameter": "模型内力均方根",
+          "value": "0.1836468",
+          "unit": "N",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "ROS 消息与实际采样时序",
+      "rows": [
+        {
+          "parameter": "策略 ROS 往返中位数",
+          "value": null,
+          "unit": "ms",
+          "source": "Windows 主机矩阵复算",
+          "status": "待测",
+          "note": "逐帧可用记录 0/91。"
+        },
+        {
+          "parameter": "策略 ROS 往返最大值",
+          "value": null,
+          "unit": "ms",
+          "source": "Windows 主机矩阵复算",
+          "status": "待测",
+          "note": "逐帧可用记录 0/91。"
+        },
+        {
+          "parameter": "策略 ROS 往返 P95",
+          "value": null,
+          "unit": "ms",
+          "source": "Windows 主机矩阵复算",
+          "status": "待测",
+          "note": "逐帧可用记录 0/91。对排序后的样本作线性分位插值。"
+        },
+        {
+          "parameter": "实际采样间隔中位数",
+          "value": "20.02014",
+          "unit": "ms",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "来自相邻样本的单调时钟，区别于名义模型周期。"
+        },
+        {
+          "parameter": "实际采样间隔最大值",
+          "value": "21.42885",
+          "unit": "ms",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "来自相邻样本的单调时钟，区别于名义模型周期。"
+        },
+        {
+          "parameter": "原运行全组 ROS 往返中位数",
+          "value": "1.112352",
+          "unit": "ms",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "运行摘要涵盖三种策略。"
+        },
+        {
+          "parameter": "原运行全组 ROS 往返最大值",
+          "value": "5.376862",
+          "unit": "ms",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "运行摘要涵盖三种策略。"
+        },
+        {
+          "parameter": "原运行全组 ROS 往返超 20 ms 次数",
+          "value": "0",
+          "unit": "次",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "运行摘要涵盖三种策略。"
+        },
+        {
+          "parameter": "原运行全组 ROS 往返 P95",
+          "value": null,
+          "unit": "ms",
+          "source": "Windows 主机矩阵复算",
+          "status": "待测",
+          "note": "逐帧可用记录 0/273。"
+        }
+      ]
+    },
+    {
+      "id": "joints",
+      "title": "关节与末端坐标",
+      "rows": [
+        {
+          "parameter": "CSV 全段可用关节状态通道",
+          "value": "18",
+          "unit": "路",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "CSV 全段可用臂轴通道",
+          "value": "14",
+          "unit": "轴",
+          "source": "Windows 主机矩阵复算",
+          "status": "计算",
+          "note": ""
+        },
+        {
+          "parameter": "原运行摘要臂轴数量",
+          "value": "14",
+          "unit": "轴",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "原运行摘要每样本位置通道",
+          "value": "18",
+          "unit": "路",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": ""
+        },
+        {
+          "parameter": "原运行末帧 TF · 左爪基座 X",
+          "value": "0.4330145",
+          "unit": "m",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "相对于 yumi_base_link 的平移。该摘要坐标与当前选择的样本无关。"
+        },
+        {
+          "parameter": "原运行末帧 TF · 左爪基座 Y",
+          "value": "0.2814569",
+          "unit": "m",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "相对于 yumi_base_link 的平移。该摘要坐标与当前选择的样本无关。"
+        },
+        {
+          "parameter": "原运行末帧 TF · 左爪基座 Z",
+          "value": "0.5366557",
+          "unit": "m",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "相对于 yumi_base_link 的平移。该摘要坐标与当前选择的样本无关。"
+        },
+        {
+          "parameter": "原运行末帧 TF · 右爪基座 X",
+          "value": "0.4332035",
+          "unit": "m",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "相对于 yumi_base_link 的平移。该摘要坐标与当前选择的样本无关。"
+        },
+        {
+          "parameter": "原运行末帧 TF · 右爪基座 Y",
+          "value": "-0.2812099",
+          "unit": "m",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "相对于 yumi_base_link 的平移。该摘要坐标与当前选择的样本无关。"
+        },
+        {
+          "parameter": "原运行末帧 TF · 右爪基座 Z",
+          "value": "0.5365028",
+          "unit": "m",
+          "source": "已有虚拟机运行摘要",
+          "status": "记录",
+          "note": "相对于 yumi_base_link 的平移。该摘要坐标与当前选择的样本无关。"
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "实机与物理指标",
+      "rows": [
+        {
+          "parameter": "实机 TCP 位移误差",
+          "value": null,
+          "unit": "mm",
+          "source": "无对应实机记录",
+          "status": "待测",
+          "note": "需要外部位姿量测。"
+        },
+        {
+          "parameter": "实机接触力与内力",
+          "value": null,
+          "unit": "N",
+          "source": "无对应实机记录",
+          "status": "待测",
+          "note": "需要经标定的力传感数据。"
+        },
+        {
+          "parameter": "实机最小碰撞间隙",
+          "value": null,
+          "unit": "mm",
+          "source": "无对应实机记录",
+          "status": "待测",
+          "note": "需要碰撞检测或独立几何测量记录。"
+        },
+        {
+          "parameter": "实机碰撞事件",
+          "value": null,
+          "unit": "次",
+          "source": "无对应实机记录",
+          "status": "待测",
+          "note": "当前记录没有接触或碰撞监测结果。"
+        },
+        {
+          "parameter": "实机关节转矩",
+          "value": null,
+          "unit": "N·m",
+          "source": "无对应实机记录",
+          "status": "待测",
+          "note": "需要机械臂转矩遥测。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双机械臂协作装配 | VLA 仿真</title>
+  <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embedded");</script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div><span class="overline">机器人协作仿真</span><h1>双机械臂协作装配</h1></div>
+      </div>
+      <div class="online"><span></span><a href="../">返回 YuMi 调试记录</a></div>
+    </header>
+    <div class="layout">
+      <section class="card workspace" aria-labelledby="work-title">
+        <div class="card-head">
+          <div><h2 id="work-title">共享工位</h2><p>A 取料和放置 · B 取件和入槽</p></div>
+          <span id="runState" class="status" role="status">待运行</span>
+        </div>
+        <div class="canvas-frame"><canvas id="workcell" width="1000" height="510" aria-label="机械臂仿真俯视图。左侧是料盘，中间为共享交接夹具，右侧为装配槽位。"></canvas></div>
+        <div class="controls">
+          <button type="button" class="icon-button" id="playPause" disabled>播放</button>
+          <label class="sr-only" for="seek">回放进度</label>
+          <input type="range" id="seek" min="0" max="1000" value="0" disabled>
+          <output id="clock">0.0 / 0.0 s</output>
+          <label class="sr-only" for="speed">播放倍率</label>
+          <select id="speed" aria-label="播放倍率">
+            <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card planner" aria-labelledby="planner-title">
+        <div class="card-head"><div><h2 id="planner-title">任务规划</h2><p>按工件颜色与槽号进行浏览器规则规划</p></div></div>
+        <form id="taskForm">
+          <label class="field-title" for="instruction">自然语言指令</label>
+          <textarea id="instruction" rows="3" required maxlength="160">把蓝色工件装入 2 号槽。</textarea>
+          <div class="examples" aria-label="指令示例">
+            <button type="button" data-example="把红色工件装入 1 号槽。">红色 · 1 号槽</button>
+            <button type="button" data-example="把蓝色工件装入 2 号槽。">蓝色 · 2 号槽</button>
+            <button type="button" data-example="把绿色工件装入 3 号槽。">绿色 · 3 号槽</button>
+          </div>
+          <span class="field-title" id="scenarioLabel">测试场景</span>
+          <div class="scenario-buttons" role="group" aria-labelledby="scenarioLabel">
+            <button type="button" data-case="normal" aria-pressed="true">正常交接</button>
+            <button type="button" data-case="occlusion" aria-pressed="false">视觉遮挡</button>
+            <button type="button" data-case="timeout" aria-pressed="false">通信中断</button>
+          </div>
+          <p class="scenario-note" id="scenarioNote">A 退出共享区后，B 获得访问权并完成装配。</p>
+          <div class="actions">
+            <button type="submit" class="primary" id="start">规划并运行</button>
+            <button type="button" class="secondary" id="reset">复位</button>
+          </div>
+        </form>
+        <div class="plan-result" id="planResult" aria-live="polite" hidden>
+          <div class="plan-heading"><strong id="planTarget"></strong><span id="planMode"></span></div>
+          <p id="planDetail"></p>
+        </div>
+      </section>
+
+      <section class="card tracking" aria-labelledby="track-title">
+        <div class="card-head">
+          <div><h2 id="track-title">协作状态</h2><p>随仿真时间更新</p></div>
+        </div>
+        <div class="state-grid">
+          <div class="state"><span><i class="dot cyan"></i>机械臂 A</span><strong id="armA">待命</strong></div>
+          <div class="state"><span><i class="dot amber"></i>机械臂 B</span><strong id="armB">待命</strong></div>
+          <div class="state"><span><i class="dot teal"></i>夹具与共享区</span><strong id="fixtureState">空闲 · 未授权</strong></div>
+        </div>
+      </section>
+
+      <section class="card events" aria-labelledby="events-title">
+        <div class="card-head">
+          <div><h2 id="events-title">事件记录</h2><p>点击事件可定位到对应时刻</p></div>
+          <span id="eventCount" class="count">0 条</span>
+        </div>
+        <ol id="eventList" aria-label="协作事件"></ol>
+      </section>
+    </div>
+    <footer>俯视二维仿真。工件选择与装配均在浏览器内运行。</footer>
+  </main>
+</body>
+</html>

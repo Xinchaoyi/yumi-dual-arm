@@ -1,0 +1,41 @@
+{
+  "samples": 273,
+  "joint_states_per_sample": 18,
+  "arm_joints": 14,
+  "round_trip_median_ms": 1.112352,
+  "round_trip_max_ms": 5.376862,
+  "round_trip_over_20_ms": 0,
+  "base": "yumi_base_link",
+  "tips": {
+    "gripper_l_base": [
+      0.4330145320218526,
+      0.28145692690987895,
+      0.5366556722574077
+    ],
+    "gripper_r_base": [
+      0.4332034891619628,
+      -0.2812098964452148,
+      0.5365027704685699
+    ]
+  },
+  "methods": {
+    "ignore": {
+      "peak_force_N": 7.573697333247974,
+      "rmse_mm": 13.977857176600747,
+      "sample_interval_median_ms": 20.034148000000084,
+      "sample_interval_max_ms": 21.537659999999903
+    },
+    "pad": {
+      "peak_force_N": 9.909853240785971e-08,
+      "rmse_mm": 2.3752886888701594,
+      "sample_interval_median_ms": 19.9085870000002,
+      "sample_interval_max_ms": 22.44801400000007
+    },
+    "async": {
+      "peak_force_N": 1.2557880274216222,
+      "rmse_mm": 2.050921422976107,
+      "sample_interval_median_ms": 20.02014100000027,
+      "sample_interval_max_ms": 21.428849000000305
+    }
+  }
+}

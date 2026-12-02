@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>异构输入时延下的 ABB YuMi 双臂协同控制与仿真调试</title>
+  <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embedded");</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>异构输入时延下的 ABB YuMi 双臂协同控制与仿真调试</h1>
+      <p>KTH YuMi URDF/STL 与 Windows 主机矩阵复算数据</p>
+    </header>
+
+    <div class="layout">
+      <section class="viewer card" aria-label="YuMi 三维模型回放">
+        <div class="viewer-head">
+          <h2>三维模型回放</h2>
+          <button id="reset-view" class="quiet" type="button" disabled>重置视角</button>
+        </div>
+        <div id="viewport" class="viewport">
+          <div id="status" class="viewport-status" role="status">正在载入模型与轨迹…</div>
+          <span id="tip-l" class="tip" hidden>左爪基座</span>
+          <span id="tip-r" class="tip" hidden>右爪基座</span>
+        </div>
+        <div class="viewer-controls">
+          <button id="run" class="primary" type="button" disabled>播放</button>
+          <input id="scrub" type="range" min="0" max="90" step="1" value="0"
+                 aria-label="选择模型样本" disabled>
+          <output id="time" for="scrub">0.00 / 1.80 s</output>
+        </div>
+        <p class="orbit-hint">拖动旋转，滚轮缩放。使用时间滑块查看任一样本。</p>
+      </section>
+
+      <aside class="card inspector">
+        <h2>回放数据</h2>
+        <label for="method">控制方法</label>
+        <select id="method" disabled>
+          <option value="async" selected>异构时延补偿（async）</option>
+          <option value="ignore">忽略时延（ignore）</option>
+          <option value="pad">等时延补齐（pad）</option>
+        </select>
+        <label for="speed">播放倍率</label>
+        <select id="speed" disabled>
+          <option value="0.25">0.25 倍</option>
+          <option value="0.5" selected>0.5 倍</option>
+          <option value="1">1 倍</option>
+        </select>
+        <dl class="values">
+          <div><dt>左右输入时延</dt><dd id="delay">2 / 6 步</dd></div>
+          <div><dt>负载位移</dt><dd id="position">0.00 mm</dd></div>
+          <div><dt>模型内力</dt><dd id="force">0.00 N</dd></div>
+        </dl>
+        <p class="source">轨迹按原模型采样播放，每步 20 ms。页面依据关节数据重建几何姿态，位移与内力取自矩阵模型。</p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('status').textContent = '请通过“打开三维回放.cmd”启动本地回放。';
+    }
+  </script>
+  <script type="module" src="./replay.js"></script>
+</body>
+</html>

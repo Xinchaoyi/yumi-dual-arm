@@ -1,0 +1,161 @@
+{
+  "scope": "Chinese read-only YuMi diagnostic focus routing",
+  "feature_model": "Qwen3-VL-2B-Instruct",
+  "feature_version": "qwen3-vl-yumi-letters-v1",
+  "endpoint": "http://127.0.0.1:8766/v1/chat/completions",
+  "base_model_parameters_trained": 0,
+  "trained_parameters": 20,
+  "objective": "cross entropy + ridge squared distance from identity head",
+  "steps": 650,
+  "learning_rate": 0.15,
+  "ridge": 0.018,
+  "corpus_sha256": "c6f24120eb746cff4a74fa5abcab99570a26e46246e36531db88d9fe1eab39d0",
+  "labels": [
+    "force",
+    "position",
+    "timing",
+    "joints"
+  ],
+  "samples": 72,
+  "head_fit_ms": 17.82439999988128,
+  "features_ms_p50": 31.260350000593462,
+  "features_ms_p95": 55.65951000007774,
+  "train": {
+    "samples": 48,
+    "feature_ms_p50": 31.151950000094075,
+    "feature_ms_p95": 59.80669999953534,
+    "raw": {
+      "correct": 20,
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.33234451718494273,
+      "cross_entropy": 2.0204636223083754,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          1,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          0,
+          1,
+          11
+        ],
+        [
+          0,
+          0,
+          9,
+          3
+        ],
+        [
+          0,
+          0,
+          2,
+          10
+        ]
+      ]
+    },
+    "adapted": {
+      "correct": 32,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6606263301915476,
+      "cross_entropy": 0.9345222559705629,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          8,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          9,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          10,
+          1
+        ],
+        [
+          3,
+          2,
+          2,
+          5
+        ]
+      ]
+    }
+  },
+  "held_out": {
+    "samples": 24,
+    "feature_ms_p50": 31.565299999783747,
+    "feature_ms_p95": 48.671194999951695,
+    "raw": {
+      "correct": 8,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.23214285714285715,
+      "cross_entropy": 2.274224886118819,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    },
+    "adapted": {
+      "correct": 19,
+      "accuracy": 0.7916666666666666,
+      "macro_f1": 0.7922077922077922,
+      "cross_entropy": 1.00656876845214,
+      "confusion_actual_rows_predicted_columns": [
+        [
+          3,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    }
+  }
+}

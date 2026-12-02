@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+local/演示/runtime/
+local/演示/weights/
+local/演示/logs/
+local/虚拟机验证/本次运行/
+local/虚拟机验证/虚拟机共享记录/

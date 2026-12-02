@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "train-force-01",
+    "split": "train",
+    "focus": "force",
+    "instruction": "异步补偿刚开始时，两条机械臂互相拉扯得多厉害？",
+    "feature_logprobs": [
+      -0.047316499054431915,
+      -4.529109001159668,
+      -4.559477806091309,
+      -3.7011022567749023
+    ],
+    "raw_focus": "force",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.8237102030190802,
+    "feature_ms": 307.52030000076047
+  },
+  {
+    "id": "train-force-02",
+    "split": "train",
+    "focus": "force",
+    "instruction": "对比三种设置承受的最大载荷，给我看纵轴用牛顿的那张图。",
+    "feature_logprobs": [
+      -7.102141857147217,
+      -6.9401774406433105,
+      -6.5505900382995605,
+      -0.0032266522757709026
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.7880737280099959,
+    "feature_ms": 63.69269999959215
+  },
+  {
+    "id": "train-force-03",
+    "split": "train",
+    "focus": "force",
+    "instruction": "拿住同一个零件时，左右末端有没有相向挤压？",
+    "feature_logprobs": [
+      -3.9717769622802734,
+      -4.88725471496582,
+      -2.7952136993408203,
+      -0.09160806238651276
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.4231898737102664,
+    "feature_ms": 31.038399998578825
+  },
+  {
+    "id": "train-force-04",
+    "split": "train",
+    "focus": "force",
+    "instruction": "关闭延迟补偿之后，哪段出现了最大的受力尖峰？",
+    "feature_logprobs": [
+      -7.5179548263549805,
+      -7.6730756759643555,
+      -3.8464765548706055,
+      -0.022620264440774918
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.5958403163572549,
+    "feature_ms": 31.350799999927403
+  },
+  {
+    "id": "train-force-05",
+    "split": "train",
+    "focus": "force",
+    "instruction": "请调出抓持过程中来自弹簧和阻尼的相互作用。",
+    "feature_logprobs": [
+      -2.4435839653015137,
+      -3.026526927947998,
+      -1.2364422082901,
+      -0.5547672510147095
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4257506043826557,
+    "feature_ms": 59.711800000513904
+  },
+  {
+    "id": "train-force-06",
+    "split": "train",
+    "focus": "force",
+    "instruction": "我想知道两臂对同一物块的力是否在起步时突增。",
+    "feature_logprobs": [
+      -3.5489261150360107,
+      -6.344729423522949,
+      -4.589861869812012,
+      -0.04152186959981918
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.8321455185940634,
+    "feature_ms": 48.374199999670964
+  },
+  {
+    "id": "train-force-07",
+    "split": "train",
+    "focus": "force",
+    "instruction": "对等时延那组，比较内力曲线上下波动幅度。",
+    "feature_logprobs": [
+      -2.5791220664978027,
+      -2.8669943809509277,
+      -1.203122615814209,
+      -0.5674567818641663
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4912637259882258,
+    "feature_ms": 34.7222000000329
+  },
+  {
+    "id": "train-force-08",
+    "split": "train",
+    "focus": "force",
+    "instruction": "保持负载不动，看看两边是否还会对着使劲。",
+    "feature_logprobs": [
+      -1.2133347988128662,
+      -4.021897792816162,
+      -2.247445583343506,
+      -0.5462700128555298
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.6047603590229444,
+    "feature_ms": 49.704699998983415
+  },
+  {
+    "id": "train-force-09",
+    "split": "train",
+    "focus": "force",
+    "instruction": "把协作过程中的拉力和推力画在一张图上。",
+    "feature_logprobs": [
+      -4.013177394866943,
+      -5.5339484214782715,
+      -4.249303340911865,
+      -0.03698507323861122
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.7313336051826439,
+    "feature_ms": 22.97279999947932
+  },
+  {
+    "id": "train-force-10",
+    "split": "train",
+    "focus": "force",
+    "instruction": "图中末端一边先动时，另一边被拽的程度从哪看？",
+    "feature_logprobs": [
+      -2.644514322280884,
+      -4.78221321105957,
+      -2.9575979709625244,
+      -0.14097431302070618
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.6348520408459407,
+    "feature_ms": 23.871600000347826
+  },
+  {
+    "id": "train-force-11",
+    "split": "train",
+    "focus": "force",
+    "instruction": "请核对搬运时的受力极值，尤其关注先启动的那几帧。",
+    "feature_logprobs": [
+      -3.8767213821411133,
+      -5.807473182678223,
+      -3.9468469619750977,
+      -0.04401116445660591
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.7089830357966099,
+    "feature_ms": 46.351299999514595
+  },
+  {
+    "id": "train-force-12",
+    "split": "train",
+    "focus": "force",
+    "instruction": "这个步骤是否会让夹持系统承受额外压力？",
+    "feature_logprobs": [
+      -4.069101333618164,
+      -4.342393398284912,
+      -1.5728623867034912,
+      -0.2712304890155792
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.35273137747117406,
+    "feature_ms": 42.063999999299995
+  },
+  {
+    "id": "held_out-force-01",
+    "split": "held_out",
+    "focus": "force",
+    "instruction": "只关注运动时两侧是不是在争抢同一块东西，别管到达位置。",
+    "feature_logprobs": [
+      -3.7556228637695312,
+      -5.553485870361328,
+      -3.3540725708007812,
+      -0.06423955410718918
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.6086148917213399,
+    "feature_ms": 48.799700000017765
+  },
+  {
+    "id": "held_out-force-02",
+    "split": "held_out",
+    "focus": "force",
+    "instruction": "试件被两只爪同时握住，哪里能看到它们施加作用的最大幅度？",
+    "feature_logprobs": [
+      -2.7691776752471924,
+      -5.354561805725098,
+      -3.7526142597198486,
+      -0.09537237137556076
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.7728767097820347,
+    "feature_ms": 52.343999999720836
+  },
+  {
+    "id": "held_out-force-03",
+    "split": "held_out",
+    "focus": "force",
+    "instruction": "补齐控制那条线几乎贴着零，我说的是载荷通道。",
+    "feature_logprobs": [
+      -4.48219633102417,
+      -4.290858745574951,
+      -2.824153423309326,
+      -0.08814580738544464
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4060436412970386,
+    "feature_ms": 23.59430000069551
+  },
+  {
+    "id": "held_out-force-04",
+    "split": "held_out",
+    "focus": "force",
+    "instruction": "页面上哪项能说明双臂一拉一推造成的机械负担？",
+    "feature_logprobs": [
+      -2.41259503364563,
+      -3.0140926837921143,
+      -1.074418306350708,
+      -0.6543018817901611
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.40175759638895137,
+    "feature_ms": 29.978099999425467
+  },
+  {
+    "id": "held_out-force-05",
+    "split": "held_out",
+    "focus": "force",
+    "instruction": "把不考虑延迟时，工件被夹得最紧的时间段找出来。",
+    "feature_logprobs": [
+      -2.3487110137939453,
+      -3.382242202758789,
+      -1.5492497682571411,
+      -0.41839799284935
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.32324441861947906,
+    "feature_ms": 33.21920000053069
+  },
+  {
+    "id": "held_out-force-06",
+    "split": "held_out",
+    "focus": "force",
+    "instruction": "我要了解开动瞬间传给工件的冲击，不关心消息传了多久。",
+    "feature_logprobs": [
+      -3.853572368621826,
+      -7.672309398651123,
+      -7.324306011199951,
+      -0.02258252538740635
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.9746164640042377,
+    "feature_ms": 32.722100000682985
+  },
+  {
+    "id": "train-position-01",
+    "split": "train",
+    "focus": "position",
+    "instruction": "负载在八毫米目标附近偏离了多少？",
+    "feature_logprobs": [
+      -1.6185634136199951,
+      -2.6450297832489014,
+      -1.2683666944503784,
+      -0.7996891140937805
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.44677096975391684,
+    "feature_ms": 43.955700000879006
+  },
+  {
+    "id": "train-position-02",
+    "split": "train",
+    "focus": "position",
+    "instruction": "已经补偿时延了，请查看工件移动距离随时间的变化。",
+    "feature_logprobs": [
+      -1.8484636545181274,
+      -3.089613676071167,
+      -0.9132372736930847,
+      -0.9270235896110535
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.35740164895930787,
+    "feature_ms": 20.095099998798105
+  },
+  {
+    "id": "train-position-03",
+    "split": "train",
+    "focus": "position",
+    "instruction": "比较实际阶跃响应，让我看看最后有没有跟上指令。",
+    "feature_logprobs": [
+      -3.119011878967285,
+      -3.030789375305176,
+      -1.0370761156082153,
+      -0.5923587679862976
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4680130048992751,
+    "feature_ms": 43.268500001431676
+  },
+  {
+    "id": "train-position-04",
+    "split": "train",
+    "focus": "position",
+    "instruction": "把运行中的跟踪偏差按毫米整理出来。",
+    "feature_logprobs": [
+      -1.8768247365951538,
+      -2.7584240436553955,
+      -1.1663219928741455,
+      -0.7508748769760132
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4316629892955172,
+    "feature_ms": 33.518299998831935
+  },
+  {
+    "id": "train-position-05",
+    "split": "train",
+    "focus": "position",
+    "instruction": "需要确认工件沿搬运方向的终点是否到达目标线。",
+    "feature_logprobs": [
+      -2.4718968868255615,
+      -3.353614330291748,
+      -1.2303271293640137,
+      -0.5304371118545532
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.32676357953256807,
+    "feature_ms": 21.33719999983441
+  },
+  {
+    "id": "train-position-06",
+    "split": "train",
+    "focus": "position",
+    "instruction": "忽略时延时，负载有没有越过预期的平移距离？",
+    "feature_logprobs": [
+      -2.019258975982666,
+      -2.7017695903778076,
+      -0.942602813243866,
+      -0.8903109431266785
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4285038756266259,
+    "feature_ms": 18.686999999772524
+  },
+  {
+    "id": "train-position-07",
+    "split": "train",
+    "focus": "position",
+    "instruction": "请给我显示对象位置的实际曲线和参考目标。",
+    "feature_logprobs": [
+      -4.053136348724365,
+      -4.400399684906006,
+      -2.4322218894958496,
+      -0.12498988211154938
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.3533259324524699,
+    "feature_ms": 20.370100000945968
+  },
+  {
+    "id": "train-position-08",
+    "split": "train",
+    "focus": "position",
+    "instruction": "想查出异步控制过渡阶段离指定位置有多远。",
+    "feature_logprobs": [
+      -5.585815906524658,
+      -5.342285633087158,
+      -2.4086954593658447,
+      -0.10367614030838013
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.4381991741844044,
+    "feature_ms": 20.419799999217503
+  },
+  {
+    "id": "train-position-09",
+    "split": "train",
+    "focus": "position",
+    "instruction": "三种办法里哪一个更贴近设定的位移指令？",
+    "feature_logprobs": [
+      -2.670743703842163,
+      -3.2749764919281006,
+      -1.184980034828186,
+      -0.532361626625061
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.3687226172976923,
+    "feature_ms": 22.18899999934365
+  },
+  {
+    "id": "train-position-10",
+    "split": "train",
+    "focus": "position",
+    "instruction": "看追踪目标时的均方根误差变化。",
+    "feature_logprobs": [
+      -1.912015438079834,
+      -2.6781060695648193,
+      -1.4576736688613892,
+      -0.5965438485145569
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.48657838198295517,
+    "feature_ms": 37.283100000422564
+  },
+  {
+    "id": "train-position-11",
+    "split": "train",
+    "focus": "position",
+    "instruction": "物体被拖着走了多长距离，是否在目标处停下来？",
+    "feature_logprobs": [
+      -1.5575841665267944,
+      -2.9510509967803955,
+      -1.3364346027374268,
+      -0.7460187673568726
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.3436367085870209,
+    "feature_ms": 21.389300000009825
+  },
+  {
+    "id": "train-position-12",
+    "split": "train",
+    "focus": "position",
+    "instruction": "补齐两路时延后，移动的负载什么时候进入稳态？",
+    "feature_logprobs": [
+      -3.538992404937744,
+      -2.9208474159240723,
+      -0.8524918556213379,
+      -0.711946964263916
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4845141617149041,
+    "feature_ms": 39.55370000039693
+  },
+  {
+    "id": "held_out-position-01",
+    "split": "held_out",
+    "focus": "position",
+    "instruction": "图上红色大幅摆动的那条，我关心箱子本身走到哪里，不是手臂角度。",
+    "feature_logprobs": [
+      -10.405069351196289,
+      -8.718530654907227,
+      -8.804121017456055,
+      -0.000344812695402652
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.823799866730586,
+    "feature_ms": 34.32219999922381
+  },
+  {
+    "id": "held_out-position-02",
+    "split": "held_out",
+    "focus": "position",
+    "instruction": "找到响应比终值更高的峰值，用毫米报给我。",
+    "feature_logprobs": [
+      -2.3224308490753174,
+      -3.030919313430786,
+      -1.61306893825531,
+      -0.42406201362609863
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4340869254191628,
+    "feature_ms": 20.133800000621704
+  },
+  {
+    "id": "held_out-position-03",
+    "split": "held_out",
+    "focus": "position",
+    "instruction": "想把东西往前送一点，结果有没有一直在目标前后反复？",
+    "feature_logprobs": [
+      -3.4094791412353516,
+      -3.817423105239868,
+      -1.6503392457962036,
+      -0.2837849259376526
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.34693485592778284,
+    "feature_ms": 42.738800000734045
+  },
+  {
+    "id": "held_out-position-04",
+    "split": "held_out",
+    "focus": "position",
+    "instruction": "我想比较哪条曲线最贴着八毫米标记。",
+    "feature_logprobs": [
+      -3.015528917312622,
+      -3.4463303089141846,
+      -2.291949510574341,
+      -0.20087353885173798
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.41541479978744517,
+    "feature_ms": 29.23700000064855
+  },
+  {
+    "id": "held_out-position-05",
+    "split": "held_out",
+    "focus": "position",
+    "instruction": "请查看工件的运动结果，算一算离理想平移还差多少。",
+    "feature_logprobs": [
+      -1.2180572748184204,
+      -2.1521124839782715,
+      -1.3312584161758423,
+      -1.1278395652770996
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.5740917971197834,
+    "feature_ms": 31.756899999891175
+  },
+  {
+    "id": "held_out-position-06",
+    "split": "held_out",
+    "focus": "position",
+    "instruction": "两种补偿下物体的移动距离哪一种最早收敛？",
+    "feature_logprobs": [
+      -5.757483005523682,
+      -5.005697727203369,
+      -2.459040403366089,
+      -0.10024144500494003
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.3806438962852495,
+    "feature_ms": 31.37369999967632
+  },
+  {
+    "id": "train-timing-01",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "从状态发出到本次指令返回，往返用时多少？",
+    "feature_logprobs": [
+      -2.988234758377075,
+      -3.59538197517395,
+      -0.515364944934845,
+      -1.1243469715118408
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6794167482646895,
+    "feature_ms": 19.603100001404528
+  },
+  {
+    "id": "train-timing-02",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "检查控制消息实际每隔几毫秒更新一次。",
+    "feature_logprobs": [
+      -1.9027591943740845,
+      -3.05781888961792,
+      -0.6594119668006897,
+      -1.2494959831237793
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.5321962130562676,
+    "feature_ms": 59.85779999900842
+  },
+  {
+    "id": "train-timing-03",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "我想看到记录里最大的网络往返耗时。",
+    "feature_logprobs": [
+      -11.833869934082031,
+      -10.486610412597656,
+      -0.44060879945755005,
+      -1.031940221786499
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.9887587384162445,
+    "feature_ms": 31.16990000125952
+  },
+  {
+    "id": "train-timing-04",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "等化控制运行时，消息交换有没有偶尔拖过20毫秒？",
+    "feature_logprobs": [
+      -3.7542293071746826,
+      -3.5485942363739014,
+      -0.5360209941864014,
+      -1.0141093730926514
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6708913815524427,
+    "feature_ms": 31.13399999892863
+  },
+  {
+    "id": "train-timing-05",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "用实际时间戳验证相邻两次更新的间隔。",
+    "feature_logprobs": [
+      -1.552887201309204,
+      -3.089287042617798,
+      -0.7680438160896301,
+      -1.277172327041626
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.4761584566664467,
+    "feature_ms": 44.98079999939364
+  },
+  {
+    "id": "train-timing-06",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "界面能不能报告 ROS 回调之间的抖动？",
+    "feature_logprobs": [
+      -2.5274658203125,
+      -3.2594947814941406,
+      -0.9763412475585938,
+      -0.6832084059715271
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.33968022328153874,
+    "feature_ms": 29.72559999943769
+  },
+  {
+    "id": "train-timing-07",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "控制链路什么时候发出状态，什么时候拿到下一条命令？",
+    "feature_logprobs": [
+      -3.290984630584717,
+      -3.7530360221862793,
+      -0.596190869808197,
+      -0.9458155632019043
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6461478594304014,
+    "feature_ms": 30.985100000179955
+  },
+  {
+    "id": "train-timing-08",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "测一下异步补偿时通信周期是否接近预定节拍。",
+    "feature_logprobs": [
+      -3.811119794845581,
+      -3.5720183849334717,
+      -0.5033499598503113,
+      -1.063450574874878
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6957012977486476,
+    "feature_ms": 31.979100000171456
+  },
+  {
+    "id": "train-timing-09",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "显示真实采样节奏，不用按名义间隔推算。",
+    "feature_logprobs": [
+      -2.842055082321167,
+      -3.8871259689331055,
+      -1.7612332105636597,
+      -0.2885732054710388
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.3556749199486526,
+    "feature_ms": 29.828000000634347
+  },
+  {
+    "id": "train-timing-10",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "上下游节点之间一次状态与命令交换需要等待多长时间？",
+    "feature_logprobs": [
+      -2.1676840782165527,
+      -2.9330646991729736,
+      -0.6163724660873413,
+      -1.2298330068588257
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.5391629816568494,
+    "feature_ms": 30.612200000177836
+  },
+  {
+    "id": "train-timing-11",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "比较三种配置在收发阶段的平均等待情况。",
+    "feature_logprobs": [
+      -2.281287670135498,
+      -2.7800211906433105,
+      -0.5346255898475647,
+      -1.386786937713623
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.580480537294898,
+    "feature_ms": 20.898299999316805
+  },
+  {
+    "id": "train-timing-12",
+    "split": "train",
+    "focus": "timing",
+    "instruction": "看一下有没有相邻两帧时间差特别长。",
+    "feature_logprobs": [
+      -2.4792425632476807,
+      -3.20662522315979,
+      -1.3682234287261963,
+      -0.4763549268245697
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.38591674455497266,
+    "feature_ms": 19.26100000127917
+  },
+  {
+    "id": "held_out-timing-01",
+    "split": "held_out",
+    "focus": "timing",
+    "instruction": "我要看模型外部时钟的更新时间，别给我按理想采样步数换算。",
+    "feature_logprobs": [
+      -5.719146251678467,
+      -6.691638469696045,
+      -3.684394359588623,
+      -0.03009749762713909
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.46372241099946726,
+    "feature_ms": 19.23979999992298
+  },
+  {
+    "id": "held_out-timing-02",
+    "split": "held_out",
+    "focus": "timing",
+    "instruction": "两条臂的命令收发记录里最长的一轮用了多少毫秒？",
+    "feature_logprobs": [
+      -4.948826313018799,
+      -4.684257984161377,
+      -0.7741321921348572,
+      -0.649040699005127
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6970244522415097,
+    "feature_ms": 35.734399998545996
+  },
+  {
+    "id": "held_out-timing-03",
+    "split": "held_out",
+    "focus": "timing",
+    "instruction": "仿真虽然按固定节拍推进，电脑实际每轮执行是不是也一样快？",
+    "feature_logprobs": [
+      -6.243250846862793,
+      -4.8596601486206055,
+      -1.027708888053894,
+      -0.45811727643013
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6475020996247735,
+    "feature_ms": 33.65090000079363
+  },
+  {
+    "id": "held_out-timing-04",
+    "split": "held_out",
+    "focus": "timing",
+    "instruction": "若屏幕偶尔顿一下，查看状态到指令这一段花了多少时间。",
+    "feature_logprobs": [
+      -2.0872645378112793,
+      -3.127685070037842,
+      -0.558196485042572,
+      -1.3475335836410522
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.6121766561255697,
+    "feature_ms": 20.312799999373965
+  },
+  {
+    "id": "held_out-timing-05",
+    "split": "held_out",
+    "focus": "timing",
+    "instruction": "请按程序日志的起止时刻核算单次传输占用。",
+    "feature_logprobs": [
+      -1.5348888635635376,
+      -2.757262945175171,
+      -0.6135822534561157,
+      -1.7170789241790771
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.5914140886839817,
+    "feature_ms": 41.22149999966496
+  },
+  {
+    "id": "held_out-timing-06",
+    "split": "held_out",
+    "focus": "timing",
+    "instruction": "现在只检查发包和收包的时间差，工件移了多少不用看。",
+    "feature_logprobs": [
+      -3.6528172492980957,
+      -4.670902729034424,
+      -1.1228375434875488,
+      -0.4472966194152832
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.41132275429080895,
+    "feature_ms": 20.017200000438606
+  },
+  {
+    "id": "train-joints-01",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "异步策略收尾时看一下左臂第三关节转到哪儿了。",
+    "feature_logprobs": [
+      -3.3375096321105957,
+      -4.5819783210754395,
+      -1.6082119941711426,
+      -0.28240257501602173
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.43098106615543236,
+    "feature_ms": 41.82710000168299
+  },
+  {
+    "id": "train-joints-02",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "请找出两个夹爪相对于同一基座的坐标。",
+    "feature_logprobs": [
+      -3.2606000900268555,
+      -3.281844139099121,
+      -1.0870847702026367,
+      -0.5331106781959534
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.4158533179716448,
+    "feature_ms": 19.446800000878284
+  },
+  {
+    "id": "train-joints-03",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "我想确认右侧肘部在开始动作后是不是反向转。",
+    "feature_logprobs": [
+      -6.423591136932373,
+      -6.603686809539795,
+      -3.926806926727295,
+      -0.022952597588300705
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.4533142845226789,
+    "feature_ms": 43.41349999958766
+  },
+  {
+    "id": "train-joints-04",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "看末端姿态和基座坐标的关系，工件位置先不用。",
+    "feature_logprobs": [
+      -1.368530035018921,
+      -2.8965985774993896,
+      -0.9629896283149719,
+      -1.1759870052337646
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.34251245090925736,
+    "feature_ms": 46.1291000010533
+  },
+  {
+    "id": "train-joints-05",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "读取右边第七轴的角度变化。",
+    "feature_logprobs": [
+      -1.8879038095474243,
+      -3.2314212322235107,
+      -1.1535937786102295,
+      -0.7061983942985535
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "position",
+    "adapted_confidence": 0.287507543650095,
+    "feature_ms": 21.73189999848546
+  },
+  {
+    "id": "train-joints-06",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "第 30 帧时各活动轴的位置向量是什么？",
+    "feature_logprobs": [
+      -2.419471025466919,
+      -3.5767738819122314,
+      -0.7936279773712158,
+      -0.8419907093048096
+    ],
+    "raw_focus": "timing",
+    "adapted_focus": "timing",
+    "adapted_confidence": 0.47106964428857606,
+    "feature_ms": 40.875600001527346
+  },
+  {
+    "id": "train-joints-07",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "请显示连杆从待机姿态开始转过的角度。",
+    "feature_logprobs": [
+      -2.1727755069732666,
+      -3.3693318367004395,
+      -1.2145121097564697,
+      -0.5890353918075562
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.2992848147378784,
+    "feature_ms": 21.59879999999248
+  },
+  {
+    "id": "train-joints-08",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "我想对照同一时刻两只机械臂的构型。",
+    "feature_logprobs": [
+      -4.327080249786377,
+      -5.923851490020752,
+      -3.4233479499816895,
+      -0.049732696264982224
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.5640115850565648,
+    "feature_ms": 39.917899999636575
+  },
+  {
+    "id": "train-joints-09",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "查看手腕旋转轴的位置记录。",
+    "feature_logprobs": [
+      -1.4171552658081055,
+      -3.1775083541870117,
+      -1.1572715044021606,
+      -0.9125013947486877
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.28689708159032906,
+    "feature_ms": 19.97490000030666
+  },
+  {
+    "id": "train-joints-10",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "两侧爪子基座在三维空间分别在哪里？",
+    "feature_logprobs": [
+      -2.5299298763275146,
+      -4.228660583496094,
+      -2.0857045650482178,
+      -0.24652069807052612
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.4262607180133648,
+    "feature_ms": 20.890800000415766
+  },
+  {
+    "id": "train-joints-11",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "想验证发布的轴角对应机器人模型哪个关节。",
+    "feature_logprobs": [
+      -5.722014904022217,
+      -5.988673686981201,
+      -3.055927038192749,
+      -0.054309580475091934
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.49140030659757,
+    "feature_ms": 19.066000000748318
+  },
+  {
+    "id": "train-joints-12",
+    "split": "train",
+    "focus": "joints",
+    "instruction": "请跟踪各旋转轴的轨迹，尤其是靠近末端的腕部。",
+    "feature_logprobs": [
+      -3.6688425540924072,
+      -4.67425537109375,
+      -2.5566675662994385,
+      -0.1192590668797493
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "force",
+    "adapted_confidence": 0.4007933548782094,
+    "feature_ms": 35.076500000286615
+  },
+  {
+    "id": "held_out-joints-01",
+    "split": "held_out",
+    "focus": "joints",
+    "instruction": "右侧第 7 个运动轴有没有偏过它自己的起始角？",
+    "feature_logprobs": [
+      -4.577446460723877,
+      -5.2406697273254395,
+      -1.9591295719146729,
+      -0.17028078436851501
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.472578912665254,
+    "feature_ms": 21.59639999990759
+  },
+  {
+    "id": "held_out-joints-02",
+    "split": "held_out",
+    "focus": "joints",
+    "instruction": "画面左边那条臂折起来时，给我看机械结构的活动角。",
+    "feature_logprobs": [
+      -3.339111089706421,
+      -4.9077677726745605,
+      -2.2527081966400146,
+      -0.16015979647636414
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.4310418237314701,
+    "feature_ms": 19.32180000039807
+  },
+  {
+    "id": "held_out-joints-03",
+    "split": "held_out",
+    "focus": "joints",
+    "instruction": "对照机械臂动画读一下第 50 帧时的七轴构型。",
+    "feature_logprobs": [
+      -2.6586596965789795,
+      -4.0999860763549805,
+      -1.4927281141281128,
+      -0.3730686604976654
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.3921196046456288,
+    "feature_ms": 20.191200001136167
+  },
+  {
+    "id": "held_out-joints-04",
+    "split": "held_out",
+    "focus": "joints",
+    "instruction": "末段两只爪的参考原点同机器人底座的相对位置是多少？",
+    "feature_logprobs": [
+      -3.3520002365112305,
+      -4.710417747497559,
+      -2.1572179794311523,
+      -0.1739645004272461
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.42375959768042387,
+    "feature_ms": 47.942999999577296
+  },
+  {
+    "id": "held_out-joints-05",
+    "split": "held_out",
+    "focus": "joints",
+    "instruction": "我只想知道手肘在第几个采样点开始往回折。",
+    "feature_logprobs": [
+      -5.780458450317383,
+      -6.684911727905273,
+      -3.114614486694336,
+      -0.049970708787441254
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.5478697034667164,
+    "feature_ms": 43.483899999046116
+  },
+  {
+    "id": "held_out-joints-06",
+    "split": "held_out",
+    "focus": "joints",
+    "instruction": "下游确认程序收到的是哪个轴的位置数值，重点看末端那一路。",
+    "feature_logprobs": [
+      -5.327724933624268,
+      -5.599430561065674,
+      -2.6731457710266113,
+      -0.08077282458543777
+    ],
+    "raw_focus": "joints",
+    "adapted_focus": "joints",
+    "adapted_confidence": 0.47927313380966025,
+    "feature_ms": 30.39089999947464
+  }
+]

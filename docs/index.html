@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YuMi 双臂控制与调试</title>
+  <link rel="stylesheet" href="./vm.css">
+  <script src="./vm.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">Y</div>
+        <div><div class="eyebrow">ABB IRB 14000 · ROS 2 HUMBLE</div><h1>YuMi 双臂控制与调试</h1></div>
+      </div>
+      <nav aria-label="演示导航">
+        <a href="#records" aria-current="location">调试记录</a>
+        <a href="#replay">三维模型回放</a>
+        <a href="#assembly">二维协作示例</a>
+      </nav>
+    </header>
+    <section id="records" aria-label="调试记录" tabindex="-1">
+    <div class="source-bar">
+      <span id="source">加载虚拟机归档…</span>
+      <div class="public-links">
+        <a href="./report.pdf">课程报告</a>
+        <a href="https://github.com/Xinchaoyi/yumi-dual-arm">GitHub 源码</a>
+        <button id="reload" type="button">重读记录</button>
+      </div>
+    </div>
+    <p id="error" class="notice" role="alert" hidden></p>
+
+    <section class="stats" aria-label="虚拟机记录概览">
+      <div><span>记录样本</span><strong id="samples">—</strong><small>三种时延策略</small></div>
+      <div><span>机械臂关节</span><strong id="arms">—</strong><small>左臂 7 · 右臂 7</small></div>
+      <div><span>往返时延中位数</span><strong id="median">—</strong><small>消息往返统计</small></div>
+      <div><span>往返时延最大值</span><strong id="max">—</strong><small id="overflow">—</small></div>
+    </section>
+
+    <div class="dashboard">
+      <section class="card traces" aria-labelledby="trace-title">
+        <header class="card-head"><div><h2 id="trace-title">采样曲线</h2><p id="traceSource">加载采样来源…</p></div><span class="read-only">只读回放</span></header>
+        <div class="selectors">
+          <fieldset><legend>指标</legend><div class="choices">
+            <button data-focus="force" type="button" aria-pressed="true">模型内力</button>
+            <button data-focus="position" type="button" aria-pressed="false">负载位置</button>
+            <button data-focus="timing" type="button" aria-pressed="false">消息时序</button>
+            <button data-focus="joints" type="button" aria-pressed="false">关节与坐标</button>
+          </div></fieldset>
+          <fieldset><legend>控制策略</legend><div class="choices">
+            <button data-method="all" type="button" aria-pressed="true">全部</button>
+            <button data-method="ignore" type="button" aria-pressed="false">忽略时延</button>
+            <button data-method="pad" type="button" aria-pressed="false">等化时延</button>
+            <button data-method="async" type="button" aria-pressed="false">异步补偿</button>
+          </div></fieldset>
+        </div>
+        <div class="plot"><canvas id="chart" role="img" aria-label="随模型时间变化的采样曲线"></canvas><p id="chartNotice" hidden></p></div>
+        <div class="legend" id="legend"></div>
+        <div class="playback">
+          <button id="play" type="button" disabled>播放</button>
+          <input id="cursor" aria-label="采样时间" type="range" min="0" max="0" value="0" disabled>
+          <output id="time">—</output>
+        </div>
+        <div id="readout" class="readout" aria-live="off"></div>
+      </section>
+
+      <aside class="side">
+        <section class="card advisor" aria-labelledby="assistant-title">
+          <header class="card-head"><div><h2 id="assistant-title">大模型诊断导航</h2>
+            <p>公开演示回放本机实测。实时推理可在本机版运行。</p></div></header>
+          <div class="archive-controls">
+            <p>仿真虽然按固定节拍推进，电脑实际每轮执行是不是也一样快？</p>
+            <button type="button" id="archivedRoute" class="primary" disabled>查看诊断记录</button>
+          </div>
+          <p id="answer" class="answer" role="status">正在加载 Qwen3-VL 推理记录…</p>
+        </section>
+        <section class="card reviewer" aria-labelledby="review-title">
+          <header class="card-head">
+            <div><h2 id="review-title">模型复核记录</h2><p>Qwen2.5-3B-Instruct 的既有推理与证据</p></div>
+          </header>
+          <div class="archive-controls">
+            <label for="reviewExample">实测问题</label>
+            <select id="reviewExample" disabled><option>正在读取…</option></select>
+          </div>
+          <p id="reviewStatus" class="review-status" role="status"></p>
+          <div id="reviewResult" class="review-result" hidden>
+            <p id="reviewMeta" class="review-meta"></p>
+            <p id="reviewConclusion" class="review-conclusion"></p>
+            <div id="reviewEvidenceSection">
+              <h3>日志证据</h3>
+              <dl id="reviewEvidence"></dl>
+            </div>
+            <div id="reviewChecksSection">
+              <h3>调试核对项</h3>
+              <ul id="reviewChecks"></ul>
+            </div>
+            <p id="reviewLimitation" class="review-limitation"></p>
+          </div>
+        </section>
+        <section class="card inspection" aria-labelledby="tf-title">
+          <header class="card-head"><div><h2 id="tf-title">双臂末端坐标</h2><p id="base">基坐标系</p></div></header>
+          <dl id="tf"></dl>
+          <details><summary>运行环境</summary><pre id="environment"></pre></details>
+        </section>
+      </aside>
+
+      <section class="card table-card" aria-labelledby="summary-title">
+        <header class="card-head"><div><h2 id="summary-title">策略对比</h2><p id="summarySource">记录统计</p></div></header>
+        <div class="table-scroll"><table>
+          <thead><tr><th>控制策略</th><th>模型内力峰值 / N</th><th>位置 RMSE / mm</th><th>采样间隔中位数 / ms</th><th>采样间隔最大值 / ms</th></tr></thead>
+          <tbody id="summary"></tbody>
+        </table></div>
+        <details id="measurementPanel" class="measurement-panel">
+          <summary><span>参数测量清单</span><small>数值、来源与测量状态</small></summary>
+          <div class="measurement-tools">
+            <p id="measurementStatus" role="status"></p>
+
+          </div>
+          <div id="measurementGroups" class="measurement-groups"></div>
+        </details>
+      </section>
+    </div>
+    </section>
+
+    <div class="simulations">
+      <section id="replay" class="simulation" aria-labelledby="replay-title" tabindex="-1">
+        <h2 id="replay-title">三维模型回放</h2>
+        <iframe src="./replay/?embed=1" title="YuMi 三维模型回放" loading="lazy"></iframe>
+      </section>
+      <section id="assembly" class="simulation" aria-labelledby="assembly-title" tabindex="-1">
+        <h2 id="assembly-title">二维协作示例</h2>
+        <iframe src="./assembly/?embed=1" title="二维协作装配示例" loading="lazy"></iframe>
+      </section>
+    </div>
+    <footer>教学记录回放。页面不向 ROS、RobotStudio 或实体控制器发送运动命令。</footer>
+  </main>
+</body>
+</html>

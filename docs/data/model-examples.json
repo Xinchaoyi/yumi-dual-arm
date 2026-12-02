@@ -1,0 +1,276 @@
+{
+  "source": "已有虚拟机记录",
+  "catalog_groups": 7,
+  "catalog_count": 63,
+  "missing_count": 9,
+  "routing_model": {
+    "method": "all",
+    "focus": "timing",
+    "detail": "已选择三种策略的消息时序视图。",
+    "mode": "llama.cpp:Qwen3-VL-2B-Instruct",
+    "inference_ms": 172,
+    "route": "calibrated",
+    "explicit_constraints": [],
+    "defaulted_method": true
+  },
+  "review_checks": [
+    {
+      "request": {
+        "instruction": "三种策略中跟踪最准的是哪种？它的内力一定最低吗？",
+        "method": "all",
+        "focus": "force",
+        "sample": 0
+      },
+      "expected_finding": "tradeoff",
+      "result": {
+        "model": "Qwen2.5-3B-Instruct",
+        "inference_ms": 387,
+        "conclusion": "本算例中，异步补偿的位移 RMSE 最小，等化时延的峰值内力最小。比较策略时应同时考虑跟踪与受力。",
+        "evidence": [
+          {
+            "label": "异步补偿 · 位移 RMSE",
+            "value": "2.051 mm",
+            "source": "已有虚拟机运行摘要"
+          },
+          {
+            "label": "异步补偿 · 峰值内力",
+            "value": "1.256 N",
+            "source": "已有虚拟机运行摘要"
+          },
+          {
+            "label": "等化时延 · 峰值内力",
+            "value": "9.91e-08 N",
+            "source": "已有虚拟机运行摘要"
+          },
+          {
+            "label": "等化时延 · 位移 RMSE",
+            "value": "2.375 mm",
+            "source": "已有虚拟机运行摘要"
+          }
+        ],
+        "checks": [
+          "把位移 RMSE 和峰值内力放在一起选策略，再用相同目标与时延配置复核。",
+          "回查左右指令队列的延迟步数，并用模型采样周期换算各通道的注入时延。"
+        ],
+        "limitation": "适用范围为当前仿真记录。内力是模型输出，ROS 往返统计也需与注入输入时延分别判读。",
+        "run": "已有虚拟机记录",
+        "finding": "tradeoff"
+      }
+    },
+    {
+      "request": {
+        "instruction": "模型输入延迟和节点的 ROS 往返耗时有什么区别？",
+        "method": "all",
+        "focus": "timing",
+        "sample": 20
+      },
+      "expected_finding": "wall_clock_split",
+      "result": {
+        "model": "Qwen2.5-3B-Instruct",
+        "inference_ms": 1926,
+        "conclusion": "输入队列的等待步数刻画模型中的控制时延，消息往返描述 ROS 节点交换。两者对应不同的检查环节。",
+        "evidence": [
+          {
+            "label": "ROS 往返中位数",
+            "value": "1.112 ms",
+            "source": "已有虚拟机运行摘要"
+          },
+          {
+            "label": "ROS 往返最大值",
+            "value": "5.377 ms",
+            "source": "已有虚拟机运行摘要"
+          },
+          {
+            "label": "忽略时延 · 左 / 右注入时延",
+            "value": "2 步 / 6 步",
+            "source": "Windows 主机矩阵复算"
+          },
+          {
+            "label": "等化时延 · 左 / 右注入时延",
+            "value": "6 步 / 6 步",
+            "source": "Windows 主机矩阵复算"
+          },
+          {
+            "label": "异步补偿 · 左 / 右注入时延",
+            "value": "2 步 / 6 步",
+            "source": "Windows 主机矩阵复算"
+          }
+        ],
+        "checks": [
+          "回查左右指令队列的延迟步数，并用模型采样周期换算各通道的注入时延。",
+          "核对原虚拟机运行中的往返与实际采样间隔，再与模型时延步数分开对照。"
+        ],
+        "limitation": "适用范围为当前仿真记录。内力是模型输出，ROS 往返统计也需与注入输入时延分别判读。",
+        "run": "已有虚拟机记录",
+        "finding": "wall_clock_split"
+      }
+    },
+    {
+      "request": {
+        "instruction": "我想逐帧核对第七轴角度。",
+        "method": "async",
+        "focus": "joints",
+        "sample": 30
+      },
+      "expected_finding": "axis_order",
+      "result": {
+        "model": "Qwen2.5-3B-Instruct",
+        "inference_ms": 419,
+        "conclusion": "当前样本可用于逐帧核对左右机械臂的第七轴角度及关节映射。",
+        "evidence": [
+          {
+            "label": "机械臂关节数",
+            "value": "14 轴",
+            "source": "已有虚拟机运行摘要"
+          },
+          {
+            "label": "异步补偿 · 左臂第七轴",
+            "value": "0.311 rad",
+            "source": "Windows 主机矩阵复算"
+          },
+          {
+            "label": "异步补偿 · 右臂第七轴",
+            "value": "-0.311 rad",
+            "source": "Windows 主机矩阵复算"
+          }
+        ],
+        "checks": [
+          "核对 TF 查询用的基座、末端链接与采样时刻，区分关节角和末端坐标。",
+          "按左右臂和关节名称核对弧度、轴序和方向，再在三维回放中逐帧检查。"
+        ],
+        "limitation": "适用范围为当前仿真记录。内力是模型输出，ROS 往返统计也需与注入输入时延分别判读。",
+        "run": "已有虚拟机记录",
+        "finding": "axis_order"
+      }
+    },
+    {
+      "request": {
+        "instruction": "请核对样本 8 在 0.16 秒的瞬时负载位置数值。",
+        "method": "async",
+        "focus": "position",
+        "sample": 8
+      },
+      "expected_finding": "current_sample",
+      "result": {
+        "model": "Qwen2.5-3B-Instruct",
+        "inference_ms": 351,
+        "conclusion": "当前切片显示选定时刻的负载位置。要解释整体性能，还应对照完整曲线。",
+        "evidence": [
+          {
+            "label": "模型时间",
+            "value": "0.160 s",
+            "source": "Windows 主机矩阵复算"
+          },
+          {
+            "label": "异步补偿 · 当前样本",
+            "value": "6.923 mm",
+            "source": "Windows 主机矩阵复算"
+          }
+        ],
+        "checks": [
+          "查看上升段、最大偏差和末段，并用同一参考位移及同一窗口复算 RMSE。",
+          "移动回放游标对照前后采样，分辨当前样本、整段峰值和整段统计。"
+        ],
+        "limitation": "适用范围为当前仿真记录。内力是模型输出，ROS 往返统计也需与注入输入时延分别判读。",
+        "run": "已有虚拟机记录",
+        "finding": "current_sample"
+      }
+    },
+    {
+      "request": {
+        "instruction": "目前有哪些量可以验证，哪些还需补测？",
+        "method": "all",
+        "focus": "measurements",
+        "sample": 8
+      },
+      "expected_finding": "overview",
+      "result": {
+        "model": "Qwen2.5-3B-Instruct",
+        "inference_ms": 655,
+        "conclusion": "先核对两路时延和实际交付输入，再比较位移、内力与关节轨迹。对缺项按清单补采传感和碰撞数据。",
+        "evidence": [
+          {
+            "label": "复核用参数（含当前采样）",
+            "value": "83 / 93 项",
+            "source": "当前日志字段与参数定义"
+          },
+          {
+            "label": "复核待测（含当前采样）",
+            "value": "10 项",
+            "source": "参数清单"
+          },
+          {
+            "label": "实机 TCP 位移误差",
+            "value": "待测",
+            "source": "无对应实机记录 · 待测"
+          },
+          {
+            "label": "实机接触力与内力",
+            "value": "待测",
+            "source": "无对应实机记录 · 待测"
+          },
+          {
+            "label": "策略数值顺序",
+            "value": "忽略时延 ｜ 等化时延 ｜ 异步补偿",
+            "source": "页面选择 · 记录"
+          }
+        ],
+        "checks": [
+          "在实验台同步记录两侧夹具的力与力矩、实际 TCP、关节力矩及控制器状态。",
+          "回查左右指令队列的延迟步数，并用模型采样周期换算各通道的注入时延。"
+        ],
+        "limitation": "适用范围为当前仿真记录。内力是模型输出，ROS 往返统计也需与注入输入时延分别判读。",
+        "run": "已有虚拟机记录",
+        "finding": "overview"
+      }
+    },
+    {
+      "request": {
+        "instruction": "左右臂的指令有没有碰到限幅，实际收到的输入多大？",
+        "method": "async",
+        "focus": "measurements",
+        "sample": 8
+      },
+      "expected_finding": "commands",
+      "result": {
+        "model": "Qwen2.5-3B-Instruct",
+        "inference_ms": 2035,
+        "conclusion": "本次优先核对指令与交付输入。参数清单给出了每项数值及来源，可以按所选策略追查。",
+        "evidence": [
+          {
+            "label": "左臂发出指令绝对峰值",
+            "value": "8.060525 mm",
+            "source": "Windows 主机矩阵复算 · 计算"
+          },
+          {
+            "label": "左臂实际交付输入绝对峰值",
+            "value": "8.060525 mm",
+            "source": "Windows 主机矩阵复算 · 计算"
+          },
+          {
+            "label": "左臂发出与交付最大绝对差",
+            "value": "7.822025 mm",
+            "source": "Windows 主机矩阵复算 · 计算"
+          },
+          {
+            "label": "左臂指令到达限幅次数",
+            "value": "0 次",
+            "source": "Windows 主机矩阵复算 + model.json · 计算"
+          },
+          {
+            "label": "左臂当前发出指令",
+            "value": "7.882603 mm",
+            "source": "Windows 主机矩阵复算 · 记录"
+          }
+        ],
+        "checks": [
+          "对齐内力峰值与两臂指令生效时间，检查相对作用是否集中在快慢通道错开时。",
+          "回查左右指令队列的延迟步数，并用模型采样周期换算各通道的注入时延。"
+        ],
+        "limitation": "适用范围为当前仿真记录。内力是模型输出，ROS 往返统计也需与注入输入时延分别判读。",
+        "run": "已有虚拟机记录",
+        "finding": "commands"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "Ts": 0.02,
+  "step": 0.008,
+  "commandLimit": 0.032,
+  "loadMass": 0.2,
+  "servoHz": 6,
+  "spring": [
+    420,
+    420
+  ],
+  "damper": [
+    2,
+    2
+  ]
+}
