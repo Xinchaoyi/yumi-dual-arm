@@ -531,7 +531,7 @@ document.querySelectorAll("[data-case]").forEach((button, _index, buttons) => {
     scenario = button.dataset.case;
     buttons.forEach((option) => option.setAttribute("aria-pressed", option === button));
     ui.scenarioNote.textContent = cases[scenario].note;
-    reset();
+    clearTimeline();
   });
 });
-reset();
+clearTimeline();
