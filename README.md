@@ -32,4 +32,4 @@ python .\local\演示\start_demo.py --without-model
 
 可选的 ROS 2 复跑记录目录由 `YUMI_VM_SHARED` 指定，程序查找含 `summary.json`、`ros_case.csv` 和 `environment.txt` 的 `run-*` 子目录。
 
-记录中的内力是矩阵模型输出，ROS 往返值来自原仿真摘要。课程报告公开版省略封面个人信息。三维模型和 Three.js 的来源许可证随 `docs/replay/` 中的资产提供。
+记录中的内力是矩阵模型输出，ROS 往返值来自原仿真摘要。课程报告附有回放和装配测试截图。三维模型和 Three.js 的来源许可证随 `docs/replay/` 中的资产提供。
